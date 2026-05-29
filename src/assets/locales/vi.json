@@ -1,0 +1,171 @@
+{
+  "common": {
+    "loading": "Đang tải...",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "delete": "Xóa",
+    "edit": "Chỉnh sửa",
+    "create": "Tạo mới",
+    "search": "Tìm kiếm",
+    "filter": "Lọc",
+    "export": "Xuất",
+    "import": "Nhập",
+    "confirm": "Xác nhận",
+    "back": "Quay lại",
+    "next": "Tiếp theo",
+    "submit": "Gửi",
+    "reset": "Đặt lại",
+    "close": "Đóng",
+    "detail": "Chi tiết",
+    "all": "Tất cả",
+    "yes": "Có",
+    "no": "Không",
+    "status": "Trạng thái",
+    "createdAt": "Ngày tạo",
+    "updatedAt": "Cập nhật lần cuối",
+    "action": "Thao tác",
+    "noData": "Không có dữ liệu",
+    "tryAgain": "Thử lại"
+  },
+  "auth": {
+    "login": {
+      "title": "Đăng nhập TMAP",
+      "subtitle": "Nền tảng điều hành số vùng nguyên liệu chè Vinatea",
+      "email": "Email",
+      "emailPlaceholder": "Nhập địa chỉ email",
+      "password": "Mật khẩu",
+      "passwordPlaceholder": "Nhập mật khẩu",
+      "showPassword": "Hiện mật khẩu",
+      "hidePassword": "Ẩn mật khẩu",
+      "submit": "Đăng nhập",
+      "submitting": "Đang đăng nhập...",
+      "error": {
+        "invalid": "Email hoặc mật khẩu không đúng.",
+        "network": "Không thể kết nối máy chủ, vui lòng thử lại.",
+        "unknown": "Lỗi đăng nhập, vui lòng thử lại."
+      }
+    },
+    "logout": "Đăng xuất",
+    "sessionExpired": "Phiên làm việc đã hết hạn, vui lòng đăng nhập lại."
+  },
+  "nav": {
+    "dashboard": "Điều hành",
+    "map": "Bản đồ",
+    "plots": "Lô chè",
+    "diary": "Nhật ký",
+    "weather": "Thời tiết",
+    "alerts": "Cảnh báo",
+    "planning": "Kế hoạch",
+    "reports": "Báo cáo",
+    "notifications": "Thông báo",
+    "admin": "Quản trị"
+  },
+  "plot": {
+    "list": {
+      "title": "Danh sách lô chè",
+      "total": "Tổng {{count}} lô chè",
+      "create": "Tạo lô chè mới"
+    },
+    "detail": {
+      "title": "Hồ sơ lô chè",
+      "tabs": {
+        "overview": "Tổng quan",
+        "diary": "Canh tác",
+        "alerts": "Cảnh báo",
+        "photos": "Ảnh",
+        "weather": "Thời tiết",
+        "history": "Lịch sử"
+      }
+    },
+    "status": {
+      "NORMAL": "Bình thường",
+      "WATCH": "Theo dõi",
+      "ALERT": "Cảnh báo",
+      "CRITICAL": "Nguy cơ cao",
+      "OFFLINE": "Ngoại tuyến"
+    },
+    "fields": {
+      "code": "Mã lô",
+      "name": "Tên lô",
+      "area": "Diện tích",
+      "orgName": "Đơn vị",
+      "teaVariety": "Giống chè",
+      "plantingYear": "Năm trồng",
+      "harvestCycle": "Chu kỳ thu hái",
+      "status": "Trạng thái"
+    }
+  },
+  "alert": {
+    "list": {
+      "title": "Trung tâm cảnh báo",
+      "total": "{{count}} cảnh báo"
+    },
+    "severity": {
+      "NORMAL": "Bình thường",
+      "MONITOR": "Theo dõi",
+      "WARNING": "Cảnh báo",
+      "CRITICAL": "Nguy cơ cao"
+    },
+    "actions": {
+      "resolve": "Xử lý",
+      "assign": "Phân công",
+      "acknowledge": "Ghi nhận"
+    }
+  },
+  "diary": {
+    "list": {
+      "title": "Nhật ký canh tác",
+      "create": "Tạo hoạt động mới"
+    },
+    "status": {
+      "DRAFT": "Nháp",
+      "ASSIGNED": "Đã phân công",
+      "IN_PROGRESS": "Đang thực hiện",
+      "COMPLETED": "Hoàn thành",
+      "CANCELLED": "Đã hủy"
+    }
+  },
+  "weather": {
+    "title": "Thời tiết",
+    "temperature": "Nhiệt độ",
+    "rainfall": "Lượng mưa",
+    "humidity": "Độ ẩm",
+    "windSpeed": "Tốc độ gió",
+    "forecast": "Dự báo"
+  },
+  "dashboard": {
+    "title": "Điều hành IOC",
+    "kpi": {
+      "totalPlots": "Tổng lô chè",
+      "activeAlerts": "Cảnh báo hiện tại",
+      "pendingActivities": "Hoạt động đang thực hiện",
+      "todayActivities": "Hoạt động hôm nay"
+    }
+  },
+  "admin": {
+    "title": "Quản trị hệ thống",
+    "users": "Người dùng",
+    "organization": "Tổ chức",
+    "devices": "Thiết bị",
+    "auditLog": "Nhật ký audit"
+  },
+  "error": {
+    "pageNotFound": "Trang không tồn tại",
+    "unauthorized": "Bạn không có quyền truy cập trang này.",
+    "serverError": "Lỗi máy chủ, vui lòng thử lại.",
+    "networkError": "Không có kết nối mạng.",
+    "boundary": {
+      "title": "Đã xảy ra lỗi",
+      "description": "Vui lòng tải lại trang hoặc liên hệ hỗ trợ.",
+      "reload": "Tải lại trang"
+    }
+  },
+  "validation": {
+    "required": "Trường này là bắt buộc.",
+    "emailInvalid": "Địa chỉ email không hợp lệ.",
+    "minLength": "Tối thiểu {{min}} ký tự.",
+    "maxLength": "Tối đa {{max}} ký tự.",
+    "pattern": "Định dạng không hợp lệ.",
+    "passwordMin": "Mật khẩu phải có ít nhất 6 ký tự."
+  }
+}

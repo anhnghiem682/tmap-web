@@ -1,0 +1,106 @@
+/**
+ * TMAP Design System — CSS Custom Properties
+ * Mirrors tokens.ts for use in plain CSS/CSS Modules.
+ */
+
+:root {
+  /* Primary — Deep Tea Green */
+  --color-primary-900: #1b5e20;
+  --color-primary-800: #2e7d32;
+  --color-primary-700: #388e3c;
+  --color-primary-600: #43a047;
+  --color-primary-500: #4caf50;
+  --color-primary-400: #66bb6a;
+  --color-primary-300: #a5d6a7;
+  --color-primary-100: #e8f5e9;
+  --color-primary-50: #f1f8f2;
+
+  /* Secondary — Weather Blue */
+  --color-secondary-900: #0d47a1;
+  --color-secondary-800: #1565c0;
+  --color-secondary-700: #1976d2;
+  --color-secondary-600: #1e88e5;
+  --color-secondary-500: #2196f3;
+  --color-secondary-300: #90caf9;
+  --color-secondary-100: #e3f2fd;
+  --color-secondary-50: #eff6ff;
+
+  /* Alert / Status */
+  --color-alert-normal: #43a047;
+  --color-alert-monitor: #fbc02d;
+  --color-alert-warning: #fb8c00;
+  --color-alert-critical: #e53935;
+  --color-alert-offline: #757575;
+
+  /* Background */
+  --color-bg-page: #fafafa;
+  --color-bg-surface: #ffffff;
+  --color-bg-elevated: #f5f5f5;
+  --color-bg-subtle: #eeeeee;
+
+  /* Text */
+  --color-text-primary: #212121;
+  --color-text-secondary: #424242;
+  --color-text-tertiary: #757575;
+  --color-text-disabled: #bdbdbd;
+  --color-text-inverse: #ffffff;
+
+  /* Border */
+  --color-border-default: #e0e0e0;
+  --color-border-strong: #bdbdbd;
+  --color-border-focus: #1b5e20;
+  --color-border-error: #e53935;
+
+  /* Spacing */
+  --spacing-0: 0px;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-7: 28px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+
+  /* Typography */
+  --font-family-sans: 'Inter', 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-family-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 28px;
+  --font-size-4xl: 32px;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-full: 9999px;
+
+  /* Shadow */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 2px 4px 0 rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 4px 8px -2px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+  --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.06);
+
+  /* Layout */
+  --sidebar-width-collapsed: 72px;
+  --sidebar-width-expanded: 240px;
+  --header-height: 64px;
+  --right-panel-width: 320px;
+
+  /* Transitions */
+  --transition-fast: 100ms ease-in-out;
+  --transition-normal: 200ms ease-in-out;
+  --transition-slow: 300ms ease-in-out;
+  --transition-sidebar: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
