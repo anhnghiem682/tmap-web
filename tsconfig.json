@@ -24,5 +24,6 @@
       "@design-system/*": ["./src/design-system/*"]
     }
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/test/**", "src/mocks/**"]
 }

@@ -24,16 +24,16 @@ export const color = {
     50: '#F1F8F2',
   },
 
-  // Secondary — Weather Blue (data + realtime)
+  // Secondary — Weather Cyan/Teal (data + realtime)
   secondary: {
-    900: '#0D47A1',
-    800: '#1565C0',
-    700: '#1976D2',
-    600: '#1E88E5',
-    500: '#2196F3',
-    300: '#90CAF9',
-    100: '#E3F2FD',
-    50: '#EFF6FF',
+    900: '#004B5A',
+    800: '#00677d',
+    700: '#00839E',
+    600: '#009BBB',
+    500: '#00b4d8',
+    300: '#67D9F0',
+    100: '#CCEEF8',
+    50: '#E5F7FC',
   },
 
   // Alert / Status colors
@@ -54,32 +54,32 @@ export const color = {
     offline: '#F5F5F5',
   },
 
-  // Background — Light Enterprise
+  // Background — Light Enterprise (updated per spec 2.1)
   background: {
-    page: '#FAFAFA',
+    page: '#f6faff',    // Light blue-tinted page background
     surface: '#FFFFFF',
-    elevated: '#F5F5F5',
-    subtle: '#EEEEEE',
+    elevated: '#F3F4F6', // Tailwind gray-100 (was #F5F5F5)
+    subtle: '#F3F4F6',   // Tailwind gray-100 (was #EEEEEE)
     sidebar: '#FFFFFF',
     header: '#FFFFFF',
   },
 
-  // Text
+  // Text — updated to Tailwind Gray scale (spec 2.1)
   text: {
-    primary: '#212121',
-    secondary: '#424242',
-    tertiary: '#757575',
-    disabled: '#BDBDBD',
+    primary: '#111827',  // gray-900 (was #212121)
+    secondary: '#4B5563', // gray-600 (was #424242)
+    tertiary: '#6B7280',  // gray-500 (was #757575)
+    disabled: '#9CA3AF',  // gray-400 (was #BDBDBD)
     inverse: '#FFFFFF',
-    link: '#1565C0',
+    link: '#00677d',      // weather-800 cyan/teal
   },
 
-  // Border
+  // Border — updated to Tailwind Gray scale (spec 2.1)
   border: {
-    default: '#E0E0E0',
-    strong: '#BDBDBD',
-    focus: '#1B5E20',
-    error: '#E53935',
+    default: '#E5E7EB',  // gray-200 (was #E0E0E0)
+    strong: '#D1D5DB',   // gray-300 (was #BDBDBD)
+    focus: '#43A047',    // tea-600 (was #1B5E20)
+    error: '#EF4444',    // red-500 (was #E53935)
   },
 
   // Status general (dùng cho badge, chip)
@@ -158,10 +158,10 @@ export const typography = {
 
   // Typography hierarchy (doc 13 section 6.2)
   h1: { fontSize: '28px', fontWeight: '600', lineHeight: '1.25' },
-  h2: { fontSize: '24px', fontWeight: '600', lineHeight: '1.3' },
+  h2: { fontSize: '14px', fontWeight: '500', lineHeight: '1.43' },
   h3: { fontSize: '20px', fontWeight: '600', lineHeight: '1.35' },
   body: { fontSize: '14px', fontWeight: '400', lineHeight: '1.5' },
-  caption: { fontSize: '12px', fontWeight: '400', lineHeight: '1.4' },
+  caption: { fontSize: '12px', fontWeight: '300', lineHeight: '1.33' },
   label: { fontSize: '12px', fontWeight: '500', lineHeight: '1.4' },
 } as const;
 

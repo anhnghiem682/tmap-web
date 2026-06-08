@@ -17,6 +17,7 @@ export interface PageResponse<T> {
   total: number;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 export interface ApiPageResponse<T> extends ApiResponse<PageResponse<T>> {}
 
 /** Sort parameter helper */

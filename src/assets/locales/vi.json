@@ -2,6 +2,7 @@
   "common": {
     "loading": "Đang tải...",
     "save": "Lưu",
+    "saving": "Đang lưu...",
     "cancel": "Hủy",
     "delete": "Xóa",
     "edit": "Chỉnh sửa",
@@ -25,7 +26,8 @@
     "updatedAt": "Cập nhật lần cuối",
     "action": "Thao tác",
     "noData": "Không có dữ liệu",
-    "tryAgain": "Thử lại"
+    "tryAgain": "Thử lại",
+    "select": "Chọn"
   },
   "auth": {
     "login": {
@@ -48,6 +50,30 @@
     "logout": "Đăng xuất",
     "sessionExpired": "Phiên làm việc đã hết hạn, vui lòng đăng nhập lại."
   },
+  "forgotPassword": {
+    "title": "Quên mật khẩu",
+    "subtitle": "Nhập email để nhận link đặt lại mật khẩu",
+    "emailLabel": "Email",
+    "submit": "Gửi link đặt lại",
+    "successTitle": "Kiểm tra email của bạn",
+    "successMessage": "Chúng tôi đã gửi link đặt lại mật khẩu. Kiểm tra cả thư mục Spam.",
+    "backToLogin": "Quay lại đăng nhập",
+    "error": {
+      "notFound": "Email không tồn tại trong hệ thống",
+      "server": "Lỗi hệ thống, vui lòng thử lại sau"
+    }
+  },
+  "resetPassword": {
+    "title": "Đặt lại mật khẩu",
+    "newPassword": "Mật khẩu mới",
+    "confirmPassword": "Xác nhận mật khẩu",
+    "submit": "Đặt lại mật khẩu",
+    "successMessage": "Mật khẩu đã được đặt lại. Đang chuyển về đăng nhập...",
+    "error": {
+      "invalidToken": "Link đã hết hạn hoặc không hợp lệ",
+      "server": "Lỗi hệ thống, vui lòng thử lại sau"
+    }
+  },
   "nav": {
     "dashboard": "Điều hành",
     "map": "Bản đồ",
@@ -64,7 +90,55 @@
     "list": {
       "title": "Danh sách lô chè",
       "total": "Tổng {{count}} lô chè",
-      "create": "Tạo lô chè mới"
+      "create": "Tạo lô chè mới",
+      "addButton": "+ Thêm lô chè",
+      "searchPlaceholder": "Tìm mã lô, tên lô...",
+      "searchAriaLabel": "Tìm kiếm lô chè",
+      "statusLabel": "Trạng thái:",
+      "errorLoad": "Không thể tải danh sách lô chè",
+      "emptyTitle": "Không có dữ liệu lô chè",
+      "emptySearchDesc": "Không tìm thấy lô chè khớp với \"{{query}}\"",
+      "pagination": "Trang {{current}} / {{total}} — {{count}} lô chè",
+      "prevPage": "Trước",
+      "nextPage": "Sau",
+      "detailButton": "Chi tiết",
+      "digitalized": "Đã số hóa",
+      "notDigitalized": "Chưa có",
+      "fabLabel": "Thêm lô",
+      "viewAriaLabel": "Xem",
+      "editAriaLabel": "Sửa",
+      "deleteAriaLabel": "Xóa",
+      "deleteSuccess": "Đã xóa lô chè thành công",
+      "deleteError": "Không thể xóa lô chè, vui lòng thử lại",
+      "deleteConfirmTitle": "Xóa lô chè?",
+      "deleteConfirmDesc": "Hành động này không thể hoàn tác. Lô chè và toàn bộ dữ liệu liên quan sẽ bị xóa vĩnh viễn.",
+      "columns": {
+        "code": "Mã lô",
+        "name": "Tên lô",
+        "org": "Đơn vị",
+        "organization": "Đơn vị quản lý",
+        "area": "Diện tích (ha)",
+        "variety": "Giống chè",
+        "teaVariety": "Giống chè",
+        "digitalized": "Số hóa",
+        "status": "Trạng thái",
+        "openAlerts": "Cảnh báo",
+        "action": "Thao tác"
+      },
+      "filter": {
+        "allStatus": "Tất cả trạng thái",
+        "allDigitalized": "Tất cả",
+        "digitalized": "Đã có ranh giới",
+        "notDigitalized": "Chưa có ranh giới",
+        "digitalizedLabel": "Số hóa:",
+        "orgLabel": "Vùng:",
+        "donVi": "Chọn vùng",
+        "allDonVi": "Tất cả vùng",
+        "nongTruong": "Chọn nông trường",
+        "allNongTruong": "Tất cả nông trường",
+        "khuVuc": "Chọn khu vực",
+        "allKhuVuc": "Tất cả khu vực"
+      }
     },
     "detail": {
       "title": "Hồ sơ lô chè",
@@ -82,7 +156,11 @@
       "WATCH": "Theo dõi",
       "ALERT": "Cảnh báo",
       "CRITICAL": "Nguy cơ cao",
-      "OFFLINE": "Ngoại tuyến"
+      "OFFLINE": "Ngoại tuyến",
+      "ACTIVE": "Đang hoạt động",
+      "RENOVATION": "Cải tạo",
+      "SUSPENDED": "Tạm ngưng",
+      "NEEDS_INSPECTION": "Cần kiểm tra"
     },
     "fields": {
       "code": "Mã lô",
@@ -92,7 +170,19 @@
       "teaVariety": "Giống chè",
       "plantingYear": "Năm trồng",
       "harvestCycle": "Chu kỳ thu hái",
-      "status": "Trạng thái"
+      "status": "Trạng thái",
+      "ageYears": "Tuổi cây (năm)",
+      "densityPerHa": "Mật độ (cây/ha)",
+      "notes": "Ghi chú",
+      "location": "Vị trí"
+    },
+    "map": {
+      "title": "Bản đồ vùng nguyên liệu",
+      "loading": "Đang tải bản đồ...",
+      "noToken": "Cần cấu hình VITE_MAPBOX_TOKEN để sử dụng bản đồ",
+      "plotCount": "{{count}} lô chè",
+      "viewDetail": "Xem chi tiết",
+      "noLocation": "Chưa có dữ liệu vị trí"
     }
   },
   "alert": {
@@ -115,7 +205,32 @@
   "diary": {
     "list": {
       "title": "Nhật ký canh tác",
-      "create": "Tạo hoạt động mới"
+      "create": "Tạo hoạt động mới",
+      "createButton": "+ Tạo nhật ký",
+      "totalActivities": "Tổng {{count}} hoạt động",
+      "searchPlaceholder": "Tìm lô chè, người thực hiện...",
+      "searchAriaLabel": "Tìm kiếm nhật ký",
+      "statusLabel": "Trạng thái:",
+      "errorLoad": "Không thể tải danh sách nhật ký",
+      "emptyTitle": "Không có nhật ký canh tác nào",
+      "emptySearchDesc": "Không tìm thấy nhật ký khớp với \"{{query}}\"",
+      "pagination": "Trang {{current}} / {{total}} — {{count}} hoạt động",
+      "prevPage": "Trước",
+      "nextPage": "Sau",
+      "detailButton": "Chi tiết",
+      "tabAll": "Tất cả",
+      "columns": {
+        "type": "Loại",
+        "plot": "Lô chè",
+        "plan": "Kế hoạch",
+        "assignee": "Người thực hiện",
+        "status": "Trạng thái",
+        "action": "Thao tác"
+      },
+      "filter": {
+        "allStatus": "Tất cả trạng thái",
+        "allTypes": "Tất cả loại"
+      }
     },
     "status": {
       "DRAFT": "Nháp",
@@ -131,7 +246,17 @@
     "rainfall": "Lượng mưa",
     "humidity": "Độ ẩm",
     "windSpeed": "Tốc độ gió",
-    "forecast": "Dự báo"
+    "forecast": "Dự báo",
+    "dashboard": {
+      "title": "Bảng điều khiển thời tiết"
+    },
+    "days": "ngày",
+    "lastUpdated": "Cập nhật lúc",
+    "station": "Trạm",
+    "tempMax": "Nhiệt độ cao",
+    "tempMin": "Nhiệt độ thấp",
+    "riskZones": "Vùng nguy cơ",
+    "noRiskZones": "Không có vùng nguy cơ"
   },
   "dashboard": {
     "title": "Điều hành IOC",
@@ -144,10 +269,318 @@
   },
   "admin": {
     "title": "Quản trị hệ thống",
-    "users": "Người dùng",
-    "organization": "Tổ chức",
-    "devices": "Thiết bị",
-    "auditLog": "Nhật ký audit"
+    "users": {
+      "title": "Quản lý người dùng",
+      "total": "Tổng {{count}} người dùng",
+      "createButton": "Thêm người dùng",
+      "createTitle": "Tạo người dùng mới",
+      "editTitle": "Chỉnh sửa người dùng",
+      "fields": {
+        "username": "Tên đăng nhập",
+        "fullName": "Họ và tên",
+        "email": "Email",
+        "phone": "Số điện thoại",
+        "organization": "Đơn vị",
+        "roles": "Vai trò",
+        "password": "Mật khẩu",
+        "newPassword": "Mật khẩu mới",
+        "confirmPassword": "Xác nhận mật khẩu"
+      },
+      "status": {
+        "active": "Đang hoạt động",
+        "inactive": "Không hoạt động"
+      },
+      "actions": {
+        "activate": "Kích hoạt",
+        "deactivate": "Vô hiệu hóa",
+        "resetPassword": "Đặt lại mật khẩu",
+        "edit": "Chỉnh sửa"
+      },
+      "filter": {
+        "status": "Lọc theo trạng thái"
+      },
+      "resetPasswordConfirm": "Bạn có chắc chắn muốn đặt lại mật khẩu cho {{name}}?",
+      "resetPasswordTitle": "Đặt lại mật khẩu người dùng"
+    },
+    "organization": {
+      "title": "Cây tổ chức",
+      "treeTitle": "Cấu trúc tổ chức",
+      "createTitle": "Thêm đơn vị",
+      "editTitle": "Chỉnh sửa đơn vị",
+      "addChildTitle": "Thêm đơn vị con",
+      "addChild": "+ Con",
+      "edit": "Sửa",
+      "delete": "Xóa",
+      "selectHint": "Chọn một đơn vị từ cây bên trái",
+      "deleteConfirm": "Bạn có chắc chắn muốn xóa {{name}}?",
+      "fields": {
+        "code": "Mã đơn vị",
+        "name": "Tên đơn vị",
+        "level": "Cấp",
+        "parent": "Đơn vị cha"
+      }
+    },
+    "catalog": {
+      "title": "Danh mục dữ liệu",
+      "createButton": "Thêm mục",
+      "createTitle": "Thêm mục danh mục",
+      "editTitle": "Chỉnh sửa mục danh mục",
+      "deleteConfirm": "Bạn có chắc chắn muốn xóa {{name}}?",
+      "tabs": {
+        "tea_variety": "Giống chè",
+        "teaVarieties": "Giống chè",
+        "material": "Vật tư",
+        "materials": "Vật tư",
+        "activity_type": "Loại hoạt động",
+        "activityTypes": "Loại hoạt động",
+        "pest": "Sâu bệnh",
+        "pests": "Sâu bệnh"
+      },
+      "fields": {
+        "code": "Mã",
+        "name": "Tên"
+      }
+    },
+    "alertRules": {
+      "title": "Quy tắc cảnh báo",
+      "createButton": "Thêm quy tắc",
+      "createTitle": "Tạo quy tắc cảnh báo",
+      "editTitle": "Chỉnh sửa quy tắc",
+      "deleteConfirm": "Bạn có chắc chắn muốn xóa quy tắc {{name}}?",
+      "status": {
+        "enabled": "Đang bật",
+        "disabled": "Đã tắt"
+      },
+      "fields": {
+        "name": "Tên quy tắc",
+        "ruleType": "Loại quy tắc",
+        "severity": "Mức độ",
+        "condition": "Điều kiện",
+        "threshold": "Ngưỡng",
+        "enabled": "Trạng thái"
+      }
+    },
+    "devices": {
+      "title": "Quản lý thiết bị",
+      "total": "Tổng {{count}} thiết bị",
+      "createButton": "Thêm thiết bị",
+      "createTitle": "Đăng ký thiết bị mới",
+      "changeStatusTitle": "Thay đổi trạng thái",
+      "deleteConfirm": "Bạn có chắc chắn muốn xóa thiết bị {{name}}?",
+      "fields": {
+        "code": "Mã thiết bị",
+        "name": "Tên thiết bị",
+        "type": "Loại thiết bị",
+        "category": "Danh mục",
+        "status": "Trạng thái",
+        "organization": "Đơn vị",
+        "assignedUser": "Người sử dụng",
+        "lastSyncAt": "Đồng bộ lần cuối",
+        "imetosStationId": "Mã trạm iMETOS"
+      },
+      "actions": {
+        "changeStatus": "Đổi trạng thái"
+      }
+    },
+    "auditLog": {
+      "title": "Nhật ký kiểm tra",
+      "total": "Tổng {{count}} bản ghi",
+      "detailTitle": "Chi tiết thay đổi",
+      "fields": {
+        "user": "Người thực hiện",
+        "entityType": "Loại đối tượng",
+        "entityId": "ID đối tượng",
+        "action": "Hành động",
+        "ipAddress": "Địa chỉ IP",
+        "oldValue": "Giá trị cũ",
+        "newValue": "Giá trị mới"
+      },
+      "filter": {
+        "entityType": "Lọc theo loại",
+        "allEntities": "Tất cả loại",
+        "from": "Từ ngày",
+        "to": "Đến ngày"
+      }
+    },
+    "workflow": {
+      "title": "Cấu hình quy trình",
+      "listTitle": "Danh sách quy trình",
+      "saveButton": "Lưu cấu hình",
+      "noWorkflows": "Không có quy trình nào",
+      "states": "Trạng thái",
+      "transitions": "Chuyển tiếp",
+      "stateCount": "{{states}} trạng thái · {{transitions}} chuyển tiếp",
+      "statesLegend": "Các bước",
+      "selectHint": "Chọn một quy trình để xem chi tiết",
+      "actions": {
+        "edit": "Sửa"
+      },
+      "edit": {
+        "title": "Chỉnh sửa cấu hình quy trình",
+        "displayName": "Tên hiển thị",
+        "description": "Mô tả",
+        "configJson": "Cấu hình JSON",
+        "configHint": "Chỉnh sửa trạng thái và chuyển tiếp theo chuẩn JSON. Lưu ý: thay đổi có thể ảnh hưởng đến nghiệp vụ hiện tại.",
+        "invalidJson": "JSON không hợp lệ — vui lòng kiểm tra lại cú pháp"
+      }
+    },
+    "notifications": "Thông báo"
+  },
+  "notifications": {
+    "pageTitle": "Trung tâm thông báo",
+    "pageHeaderTitle": "Thông báo",
+    "unreadSubtitle": "{{count}} thông báo chưa đọc",
+    "allReadSubtitle": "Tất cả đã đọc",
+    "markAllRead": "Đánh dấu tất cả đã đọc",
+    "tabAll": "Tất cả",
+    "tabUnread": "Chưa đọc",
+    "emptyUnreadTitle": "Không có thông báo chưa đọc",
+    "emptyAllTitle": "Chưa có thông báo nào",
+    "emptyUnreadDesc": "Tất cả thông báo đã được đọc",
+    "emptyAllDesc": "Các thông báo mới sẽ xuất hiện ở đây",
+    "readAll": "Đánh dấu đã đọc tất cả",
+    "realtimeCount": "{{count}} thông báo mới thời gian thực",
+    "empty": "Không có thông báo",
+    "relativeTime": {
+      "justNow": "Vừa xong",
+      "minutesAgo": "{{count}} phút trước",
+      "hoursAgo": "{{count}} giờ trước",
+      "daysAgo": "{{count}} ngày trước"
+    },
+    "groups": {
+      "today": "HÔM NAY",
+      "yesterday": "HÔM QUA",
+      "thisWeek": "TUẦN NÀY",
+      "older": "CŨ HƠN"
+    },
+    "status": {
+      "read": "Đã đọc",
+      "unread": "Chưa đọc"
+    },
+    "fields": {
+      "severity": "Mức độ",
+      "category": "Loại",
+      "title": "Tiêu đề",
+      "message": "Nội dung",
+      "status": "Trạng thái"
+    }
+  },
+  "planning": {
+    "pageTitle": "Kế hoạch canh tác",
+    "totalPlans": "{{count}} kế hoạch",
+    "createButton": "Tạo kế hoạch",
+    "emptyText": "Chưa có kế hoạch nào",
+    "assigneeCount": "{{count}} người",
+    "tabs": {
+      "all": "Tất cả",
+      "production": "Sản xuất",
+      "pesticide": "Phun thuốc",
+      "harvest": "Thu hái",
+      "inspect": "Kiểm tra"
+    },
+    "status": {
+      "DRAFT": "Nháp",
+      "APPROVED": "Đã duyệt",
+      "IN_PROGRESS": "Đang thực hiện",
+      "COMPLETED": "Hoàn thành",
+      "CANCELLED": "Đã hủy"
+    },
+    "columns": {
+      "code": "Mã kế hoạch",
+      "name": "Tên kế hoạch",
+      "status": "Trạng thái",
+      "startDate": "Bắt đầu",
+      "endDate": "Kết thúc",
+      "plots": "Số lô",
+      "assignees": "Người thực hiện",
+      "createdAt": "Tạo lúc"
+    },
+    "wizard": {
+      "title": "Tạo kế hoạch canh tác",
+      "step1Title": "Thông tin chung",
+      "step2Title": "Chọn lô chè",
+      "step2Hint": "Chọn các lô chè thuộc kế hoạch này",
+      "step3Title": "Phân công nhân sự",
+      "step4Title": "Xem lại và xác nhận",
+      "mapSelectNote": "Bạn có thể chọn lô chè trực tiếp trên bản đồ sau khi tạo kế hoạch.",
+      "submit": "Xác nhận tạo kế hoạch"
+    },
+    "fields": {
+      "name": "Tên kế hoạch",
+      "description": "Mô tả",
+      "startDate": "Ngày bắt đầu",
+      "endDate": "Ngày kết thúc",
+      "org": "Đơn vị thực hiện",
+      "plotIds": "Lô chè",
+      "assigneeIds": "Người thực hiện"
+    }
+  },
+  "tasks": {
+    "title": "Phân công nhiệm vụ",
+    "total": "Tổng {{count}} nhiệm vụ",
+    "unassigned": "Chưa phân công",
+    "fields": {
+      "code": "Mã hoạt động",
+      "activityType": "Loại hoạt động",
+      "plot": "Lô chè",
+      "assignedUser": "Người thực hiện",
+      "startDate": "Ngày bắt đầu"
+    },
+    "actions": {
+      "assign": "Phân công"
+    },
+    "assignModal": {
+      "title": "Phân công hoạt động",
+      "activity": "Hoạt động",
+      "assigneeId": "Người thực hiện",
+      "assigneeIdPlaceholder": "Nhập ID người thực hiện"
+    }
+  },
+  "progress": {
+    "title": "Theo dõi tiến độ",
+    "overallProgress": "Tiến độ tổng thể",
+    "last7d": "hoạt động (7 ngày)",
+    "last30d": "hoạt động (30 ngày)",
+    "byType": "Theo loại hoạt động",
+    "byStatus": "Theo trạng thái"
+  },
+  "report": {
+    "hub": {
+      "title": "Trung tâm báo cáo",
+      "subtitle": "Chọn loại báo cáo để xem và xuất dữ liệu",
+      "viewReport": "Xem báo cáo"
+    },
+    "filter": {
+      "from": "Từ ngày",
+      "to": "Đến ngày"
+    },
+    "export": {
+      "print": "In báo cáo",
+      "csv": "Xuất CSV",
+      "csvTooltip": "Tính năng đang phát triển"
+    },
+    "cards": {
+      "plot": {
+        "title": "Báo cáo lô chè",
+        "description": "Thống kê tình trạng và diện tích lô chè"
+      },
+      "activity": {
+        "title": "Báo cáo hoạt động canh tác",
+        "description": "Tổng hợp các hoạt động canh tác theo thời gian"
+      },
+      "alert": {
+        "title": "Báo cáo cảnh báo",
+        "description": "Thống kê cảnh báo và xử lý"
+      },
+      "weather": {
+        "title": "Báo cáo thời tiết",
+        "description": "Dữ liệu khí hậu và thời tiết khu vực"
+      },
+      "user": {
+        "title": "Báo cáo người dùng",
+        "description": "Thống kê hoạt động người dùng theo thời gian"
+      }
+    }
   },
   "error": {
     "pageNotFound": "Trang không tồn tại",

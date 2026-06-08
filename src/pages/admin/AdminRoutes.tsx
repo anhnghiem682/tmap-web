@@ -1,18 +1,37 @@
+import { lazy, Suspense } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
+import LoadingSpinner from '../../shared/components/LoadingSpinner'
+import ProtectedRoute from '../../shared/components/ProtectedRoute'
 
-function AdminPlaceholder({ name }: { name: string }) {
-  return <div style={{ padding: '24px' }}><h2>{name}</h2><p style={{ color: '#757575' }}>Sprint 1 implementation pending.</p></div>
-}
+const UserManagementPage = lazy(() => import('./users/UserManagementPage'))
+const OrganizationTreePage = lazy(() => import('./organization/OrganizationTreePage'))
+const CatalogPage = lazy(() => import('./catalog/CatalogPage'))
+const AlertRulesPage = lazy(() => import('./alert-rules/AlertRulesPage'))
+const DeviceManagementPage = lazy(() => import('./devices/DeviceManagementPage'))
+const AuditLogPage = lazy(() => import('./audit-log/AuditLogPage'))
+const WorkflowConfigPage = lazy(() => import('./workflow/WorkflowConfigPage'))
+const NotificationCenterPage = lazy(() => import('./notifications/NotificationCenterPage'))
 
 export default function AdminRoutes() {
   return (
-    <Routes>
-      <Route index element={<Navigate to="users" replace />} />
-      <Route path="users" element={<AdminPlaceholder name="Quản lý người dùng" />} />
-      <Route path="orgs" element={<AdminPlaceholder name="Cơ cấu tổ chức" />} />
-      <Route path="devices" element={<AdminPlaceholder name="Thiết bị & Trạm đo" />} />
-      <Route path="audit" element={<AdminPlaceholder name="Nhật ký hệ thống" />} />
-      <Route path="settings" element={<AdminPlaceholder name="Cấu hình hệ thống" />} />
-    </Routes>
+    <Suspense fallback={<LoadingSpinner />}>
+      <ProtectedRoute requiredPermission="ADMIN_ACCESS">
+        <Routes>
+          <Route index element={<Navigate to="users" replace />} />
+          <Route path="users" element={<UserManagementPage />} />
+          <Route path="organization" element={<OrganizationTreePage />} />
+          <Route path="catalog" element={<CatalogPage />} />
+          <Route path="alert-rules" element={<AlertRulesPage />} />
+          <Route path="devices" element={<DeviceManagementPage />} />
+          <Route path="audit-log" element={<AuditLogPage />} />
+          <Route path="workflow" element={<WorkflowConfigPage />} />
+          <Route path="notifications" element={<NotificationCenterPage />} />
+          {/* Legacy routes kept for backward compatibility */}
+          <Route path="orgs" element={<Navigate to="../organization" replace />} />
+          <Route path="audit" element={<Navigate to="../audit-log" replace />} />
+          <Route path="settings" element={<Navigate to="../workflow" replace />} />
+        </Routes>
+      </ProtectedRoute>
+    </Suspense>
   )
 }

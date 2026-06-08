@@ -1,47 +1,45 @@
-import tokens from '../../design-system/tokens'
+/**
+ * LoadingSpinner — backward-compatible upgrade.
+ * Old API: `fullScreen?` + `size?: number` (pixel value)
+ * New API: same, plus named `spinnerSize?: 'sm'|'md'|'lg'`
+ * Default color changed to tea-600.
+ */
+
+type SpinnerSize = 'sm' | 'md' | 'lg'
+
+const NAMED_SIZES: Record<SpinnerSize, number> = {
+  sm: 16,
+  md: 24,
+  lg: 40,
+}
 
 interface LoadingSpinnerProps {
   fullScreen?: boolean
+  /** Legacy: explicit pixel size */
   size?: number
+  /** New: named size (sm=16, md=24, lg=40) — used when `size` not provided */
+  spinnerSize?: SpinnerSize
 }
 
-export default function LoadingSpinner({ fullScreen, size = 40 }: LoadingSpinnerProps) {
+export default function LoadingSpinner({ fullScreen, size, spinnerSize = 'lg' }: LoadingSpinnerProps) {
+  const resolvedSize = size ?? NAMED_SIZES[spinnerSize]
+
   const spinner = (
     <div
       role="status"
       aria-label="Đang tải..."
-      style={{
-        width: size,
-        height: size,
-        border: `4px solid ${tokens.color.primary[100]}`,
-        borderTop: `4px solid ${tokens.color.primary[600]}`,
-        borderRadius: '50%',
-        animation: 'spin 0.8s linear infinite',
-      }}
+      className="rounded-full border-[3px] border-tea-100 border-t-tea-600 animate-spin"
+      style={{ width: resolvedSize, height: resolvedSize }}
     />
   )
 
   if (fullScreen) {
     return (
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          minHeight: '100vh',
-          backgroundColor: tokens.color.background.page,
-        }}
-      >
+      <div className="flex items-center justify-center min-h-screen bg-gray-50">
         {spinner}
-        <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
       </div>
     )
   }
 
-  return (
-    <>
-      {spinner}
-      <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
-    </>
-  )
+  return spinner
 }

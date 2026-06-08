@@ -1,4 +1,5 @@
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios';
+import { useAuthStore } from '../stores/authStore';
 import type { ApiResponse } from '../types/api';
 import type { RefreshResponse } from '../types/auth';
 
@@ -9,9 +10,6 @@ import type { RefreshResponse } from '../types/auth';
  * - Request interceptor: attach Authorization: Bearer <accessToken> từ authStore
  * - Response interceptor: unwrap ApiResponse<T>, throw nếu success=false
  * - On 401: auto-refresh token; on retry fail → redirect /login
- *
- * Lưu ý: import authStore ở đây tạo circular risk nếu authStore import api.
- * Pattern: authStore không import api, api đọc authStore qua getState().
  */
 
 const API_BASE_URL = (import.meta.env['VITE_API_BASE_URL'] as string | undefined) ?? 'http://localhost:8080/api/v1';
@@ -31,9 +29,6 @@ export const apiClient = axios.create({
 
 apiClient.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
-    // Lazy import để tránh circular dependency
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { useAuthStore } = require('../stores/authStore') as typeof import('../stores/authStore');
     const token = useAuthStore.getState().accessToken;
     if (token) {
       config.headers['Authorization'] = `Bearer ${token}`;
@@ -99,8 +94,6 @@ apiClient.interceptors.response.use(
         const refreshResponse = await apiClient.post<ApiResponse<RefreshResponse>>('/auth/refresh');
         const newToken = (refreshResponse.data as unknown as RefreshResponse).accessToken;
 
-        // eslint-disable-next-line @typescript-eslint/no-require-imports
-        const { useAuthStore } = require('../stores/authStore') as typeof import('../stores/authStore');
         useAuthStore.getState().updateToken(newToken);
 
         processQueue(null, newToken);
@@ -109,8 +102,6 @@ apiClient.interceptors.response.use(
       } catch (refreshError) {
         processQueue(refreshError, null);
         // Refresh failed → clear auth + redirect to login
-        // eslint-disable-next-line @typescript-eslint/no-require-imports
-        const { useAuthStore } = require('../stores/authStore') as typeof import('../stores/authStore');
         useAuthStore.getState().clearAuth();
         window.location.href = '/login';
         return Promise.reject(refreshError);
