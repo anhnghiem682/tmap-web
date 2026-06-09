@@ -58,7 +58,8 @@ interface AlertSeverityChipsProps {
 function getCount(chip: ChipConfig, summary: AlertSeverityCount | undefined): number | null {
   if (!summary) return null
   if (chip.id === 'ALL') return summary.total
-  return summary[chip.id as AlertSeverity]
+  // AlertSeverityCount uses lowercase keys (matching backend response)
+  return summary[chip.id.toLowerCase() as keyof Omit<AlertSeverityCount, 'total'>]
 }
 
 export default function AlertSeverityChips({ value, onChange, summary }: AlertSeverityChipsProps) {
