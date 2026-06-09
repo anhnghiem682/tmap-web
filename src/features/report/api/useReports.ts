@@ -1,31 +1,128 @@
-/**
- * Reports API hooks
- * NOTE: BE /api/v1/reports/{type} not yet implemented.
- *       Using MSW mock data. TODO: wire when BE exposes endpoint.
- *
- * Query params forwarded to BE:
- *   fromDate (YYYY-MM-DD) — maps from params.from
- *   toDate   (YYYY-MM-DD) — maps from params.to
- *   orgId    (number)     — optional org scope override
- */
 import { useQuery } from '@tanstack/react-query';
 import apiClient from '../../../shared/lib/api';
 import type { ReportData, ReportDataParams } from '../types';
 
-/**
- * Map from FE report type to BE endpoint path.
- * 'user' → /reports/users (dedicated endpoint, returns UserReportResponse which we
- *           normalize into ReportData on the client).
- * Others → /reports/{type}/data (generic tabular endpoint).
- */
-function resolveEndpoint(type: ReportDataParams['type']): string {
-  if (type === 'user') return '/reports/users';
-  return `/reports/${type}/data`;
+// ─── Endpoint map ─────────────────────────────────────────────────────────────
+// FE types are singular ('plot','activity','alert','weather','user').
+// BE endpoints are plural (/reports/plots, /reports/activities, ...).
+const ENDPOINT_MAP: Record<ReportDataParams['type'], string> = {
+  plot:     '/reports/plots',
+  activity: '/reports/activities',
+  alert:    '/reports/alerts',
+  weather:  '/reports/weather',
+  user:     '/reports/users',
+};
+
+// ─── Response normalizers ─────────────────────────────────────────────────────
+
+function normalizePlotReport(raw: unknown): ReportData {
+  const r = raw as {
+    totalPlots?: number;
+    totalAreaHa?: number;
+    plotsByStatus?: Record<string, number>;
+    areaByTeaVariety?: Record<string, number>;
+    plotsByOrgLevel?: Record<string, number>;
+  };
+  // Expand plotsByStatus to per-row entries so the chart statusCount works
+  const rows = Object.entries(r.plotsByStatus ?? {}).flatMap(([status, count]) =>
+    Array.from({ length: Number(count) }, () => ({ status, plotStatus: status })),
+  );
+  return {
+    type: 'plot',
+    columns: [{ key: 'status', label: 'Trạng thái' }],
+    rows,
+    summary: {
+      'Tổng lô chè': r.totalPlots ?? 0,
+      'Tổng diện tích (ha)': Number((r.totalAreaHa ?? 0).toFixed(1)),
+    },
+    total: r.totalPlots ?? 0,
+  };
 }
 
-/**
- * Normalize a UserReportResponse (from /reports/users) into the common ReportData shape.
- */
+function normalizeActivityReport(raw: unknown): ReportData {
+  const r = raw as {
+    totalActivities?: number;
+    activitiesByType?: Record<string, number>;
+    activitiesByStatus?: Record<string, number>;
+    completedLast30Days?: number;
+    completionRate?: number;
+  };
+  const rows = Object.entries(r.activitiesByType ?? {}).flatMap(([activityType, count]) =>
+    Array.from({ length: Number(count) }, () => ({ activityType, type: activityType })),
+  );
+  return {
+    type: 'activity',
+    columns: [
+      { key: 'activityType', label: 'Loại hoạt động' },
+      { key: 'status', label: 'Trạng thái' },
+    ],
+    rows,
+    summary: {
+      'Tổng hoạt động': r.totalActivities ?? 0,
+      'Hoàn thành 30 ngày': r.completedLast30Days ?? 0,
+      'Tỷ lệ hoàn thành (%)': Number((r.completionRate ?? 0).toFixed(1)),
+    },
+    total: r.totalActivities ?? 0,
+  };
+}
+
+function normalizeAlertReport(raw: unknown): ReportData {
+  const r = raw as {
+    totalAlerts?: number;
+    alertsBySeverity?: Record<string, number>;
+    alertsByType?: Record<string, number>;
+    alertsByStatus?: Record<string, number>;
+    resolvedLast30Days?: number;
+    openAlerts?: number;
+  };
+  const rows = Object.entries(r.alertsBySeverity ?? {}).flatMap(([severity, count]) =>
+    Array.from({ length: Number(count) }, () => ({ severity })),
+  );
+  return {
+    type: 'alert',
+    columns: [{ key: 'severity', label: 'Mức độ' }],
+    rows,
+    summary: {
+      'Tổng cảnh báo': r.totalAlerts ?? 0,
+      'Đang mở': r.openAlerts ?? 0,
+      'Đã giải quyết (30 ngày)': r.resolvedLast30Days ?? 0,
+    },
+    total: r.totalAlerts ?? 0,
+  };
+}
+
+function normalizeWeatherReport(raw: unknown): ReportData {
+  const r = raw as {
+    avgTemperatureByOrg?: Record<string, number>;
+    totalRainfallByOrg?: Record<string, number>;
+    avgHumidityByOrg?: Record<string, number>;
+    deviceCount?: number;
+    onlineDeviceCount?: number;
+  };
+  const orgNames = Object.keys(r.avgTemperatureByOrg ?? {});
+  const rows = orgNames.map((orgName) => ({
+    orgName,
+    avgTemperature: Number(((r.avgTemperatureByOrg ?? {})[orgName] ?? 0).toFixed(1)),
+    totalRainfall: Number(((r.totalRainfallByOrg ?? {})[orgName] ?? 0).toFixed(1)),
+    avgHumidity: Number(((r.avgHumidityByOrg ?? {})[orgName] ?? 0).toFixed(1)),
+  }));
+  return {
+    type: 'weather',
+    columns: [
+      { key: 'orgName', label: 'Đơn vị' },
+      { key: 'avgTemperature', label: 'Nhiệt độ TB (°C)' },
+      { key: 'totalRainfall', label: 'Lượng mưa (mm)' },
+      { key: 'avgHumidity', label: 'Độ ẩm TB (%)' },
+    ],
+    rows,
+    summary: {
+      'Tổng thiết bị': r.deviceCount ?? 0,
+      'Đang online': r.onlineDeviceCount ?? 0,
+    },
+    total: rows.length,
+  };
+}
+
 function normalizeUserReport(raw: unknown): ReportData {
   const r = raw as {
     totalUsers?: number;
@@ -42,7 +139,6 @@ function normalizeUserReport(raw: unknown): ReportData {
       createdAt: string;
     }>;
   };
-
   return {
     type: 'user',
     columns: [
@@ -64,6 +160,16 @@ function normalizeUserReport(raw: unknown): ReportData {
   };
 }
 
+const NORMALIZERS: Record<ReportDataParams['type'], (raw: unknown) => ReportData> = {
+  plot:     normalizePlotReport,
+  activity: normalizeActivityReport,
+  alert:    normalizeAlertReport,
+  weather:  normalizeWeatherReport,
+  user:     normalizeUserReport,
+};
+
+// ─── API ──────────────────────────────────────────────────────────────────────
+
 const reportApi = {
   getData: async (params: ReportDataParams) => {
     const { type, from, to, orgId, page, size } = params;
@@ -74,15 +180,9 @@ const reportApi = {
       page,
       size,
     };
-    const endpoint = resolveEndpoint(type);
+    const endpoint = ENDPOINT_MAP[type];
     const res = await apiClient.get<unknown>(endpoint, { params: queryParams });
-
-    // User report has a different BE response shape — normalize it
-    if (type === 'user') {
-      return normalizeUserReport(res.data);
-    }
-
-    return res.data as ReportData;
+    return NORMALIZERS[type](res.data);
   },
 };
 

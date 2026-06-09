@@ -103,8 +103,7 @@ function ChartSection({ reportType, data }: ChartSectionProps) {
       statusCount[status] = (statusCount[status] ?? 0) + 1
     })
 
-    // Nếu rows không có cột status thì dùng mock hợp lý từ summary
-    const hasStatusRows = Object.keys(statusCount).length > 0 && !statusCount['ACTIVE']
+    const hasStatusRows = Object.keys(statusCount).length > 0
     const barData = hasStatusRows
       ? Object.entries(statusCount).map(([name, value]) => ({ name, value }))
       : [
