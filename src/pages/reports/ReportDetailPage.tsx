@@ -54,6 +54,38 @@ function downloadCSV(data: unknown[], filename: string) {
   URL.revokeObjectURL(url)
 }
 
+// ─── Vietnamese label map — dùng cho chart axis + table cells ────────────────
+
+const ENUM_VI: Record<string, string> = {
+  // Plot status
+  ACTIVE: 'Đang hoạt động', ALERT: 'Có cảnh báo', NEEDS_INSPECTION: 'Cần kiểm tra',
+  SUSPENDED: 'Tạm ngừng', RENOVATION: 'Đang cải tạo',
+  // Activity type
+  SPRAY: 'Phun thuốc', SPRAYING: 'Phun thuốc', FERTILIZE: 'Bón phân', FERTILIZING: 'Bón phân',
+  HARVEST: 'Thu hái', HARVESTING: 'Thu hái', PRUNE: 'Đốn tỉa', PRUNING: 'Đốn tỉa',
+  WEED: 'Làm cỏ', WEEDING: 'Làm cỏ', INSPECT: 'Kiểm tra', INSPECTION: 'Kiểm tra', OTHER: 'Khác',
+  // Activity status
+  DRAFT: 'Nháp', ASSIGNED: 'Đã giao', IN_PROGRESS: 'Đang thực hiện',
+  SUBMITTED: 'Đã nộp', VERIFIED: 'Đã kiểm tra', COMPLETED: 'Hoàn thành', CANCELLED: 'Đã hủy',
+  // Alert severity
+  CRITICAL: 'Nguy hiểm', HIGH: 'Cần theo dõi', MEDIUM: 'Cảnh báo nhẹ', LOW: 'Thấp',
+  // Alert type
+  WEATHER_RAIN: 'Mưa lớn', WEATHER_HEAT: 'Nắng nóng', WEATHER_HUMIDITY: 'Độ ẩm cao',
+  PEST: 'Sâu bệnh', FIELD_ANOMALY: 'Bất thường vườn', DEVICE_OFFLINE: 'Thiết bị offline',
+  // Alert status
+  DETECTED: 'Phát hiện', TRIGGERED: 'Kích hoạt', INVESTIGATING: 'Đang điều tra',
+  PROCESSING: 'Đang xử lý', RESOLVED: 'Đã giải quyết', CLOSED: 'Đã đóng',
+  // User role
+  SUPER_ADMIN: 'Quản trị viên', ORG_ADMIN: 'Quản trị đơn vị',
+  MANAGER: 'Quản lý', TECHNICIAN: 'Kỹ thuật viên', FIELD_WORKER: 'Cán bộ hiện trường',
+  // User status
+  INACTIVE: 'Ngừng hoạt động',
+}
+
+function vi(value: string): string {
+  return ENUM_VI[value] ?? ENUM_VI[value.toUpperCase()] ?? value
+}
+
 // ─── Chart colors ─────────────────────────────────────────────────────────────
 
 const STATUS_COLORS: Record<string, string> = {
@@ -105,12 +137,12 @@ function ChartSection({ reportType, data }: ChartSectionProps) {
 
     const hasStatusRows = Object.keys(statusCount).length > 0
     const barData = hasStatusRows
-      ? Object.entries(statusCount).map(([name, value]) => ({ name, value }))
+      ? Object.entries(statusCount).map(([key, value]) => ({ name: vi(key), _key: key, value }))
       : [
-          { name: 'Đang sản xuất', value: Number(data.summary['activePlots'] ?? data.summary['totalPlots'] ?? 8) },
-          { name: 'Cải tạo', value: Number(data.summary['renovationPlots'] ?? 2) },
-          { name: 'Tạm dừng', value: Number(data.summary['suspendedPlots'] ?? 2) },
-          { name: 'Có cảnh báo', value: Number(data.summary['alertPlots'] ?? data.summary['totalAlerts'] ?? 3) },
+          { name: 'Đang hoạt động', _key: 'ACTIVE', value: Number(data.summary['activePlots'] ?? data.summary['totalPlots'] ?? 8) },
+          { name: 'Đang cải tạo', _key: 'RENOVATION', value: Number(data.summary['renovationPlots'] ?? 2) },
+          { name: 'Tạm ngừng', _key: 'SUSPENDED', value: Number(data.summary['suspendedPlots'] ?? 2) },
+          { name: 'Có cảnh báo', _key: 'ALERT', value: Number(data.summary['alertPlots'] ?? data.summary['totalAlerts'] ?? 3) },
         ]
 
     return (
@@ -126,7 +158,7 @@ function ChartSection({ reportType, data }: ChartSectionProps) {
               {barData.map((entry, idx) => (
                 <Cell
                   key={entry.name}
-                  fill={STATUS_COLORS[entry.name] ?? CHART_FALLBACK_COLORS[idx % CHART_FALLBACK_COLORS.length]}
+                  fill={STATUS_COLORS[(entry as {name:string;_key?:string})._key ?? entry.name] ?? STATUS_COLORS[entry.name] ?? CHART_FALLBACK_COLORS[idx % CHART_FALLBACK_COLORS.length]}
                 />
               ))}
             </Bar>
@@ -147,14 +179,14 @@ function ChartSection({ reportType, data }: ChartSectionProps) {
 
     const barData =
       Object.keys(typeCount).length > 0
-        ? Object.entries(typeCount).map(([name, value]) => ({ name, value }))
+        ? Object.entries(typeCount).map(([key, value]) => ({ name: vi(key), _key: key, value }))
         : [
-            { name: 'Phun thuốc', value: 8 },
-            { name: 'Bón phân', value: 6 },
-            { name: 'Thu hái', value: 4 },
-            { name: 'Đốn tỉa', value: 5 },
-            { name: 'Kiểm tra', value: 7 },
-            { name: 'Làm cỏ', value: 3 },
+            { name: 'Phun thuốc', _key: 'SPRAY', value: 8 },
+            { name: 'Bón phân', _key: 'FERTILIZE', value: 6 },
+            { name: 'Thu hái', _key: 'HARVEST', value: 4 },
+            { name: 'Đốn tỉa', _key: 'PRUNE', value: 5 },
+            { name: 'Kiểm tra', _key: 'INSPECT', value: 7 },
+            { name: 'Làm cỏ', _key: 'WEED', value: 3 },
           ]
 
     return (
@@ -170,7 +202,7 @@ function ChartSection({ reportType, data }: ChartSectionProps) {
               {barData.map((entry, idx) => (
                 <Cell
                   key={entry.name}
-                  fill={ACTIVITY_TYPE_COLORS[entry.name] ?? CHART_FALLBACK_COLORS[idx % CHART_FALLBACK_COLORS.length]}
+                  fill={ACTIVITY_TYPE_COLORS[(entry as {name:string;_key?:string})._key ?? entry.name] ?? ACTIVITY_TYPE_COLORS[entry.name] ?? CHART_FALLBACK_COLORS[idx % CHART_FALLBACK_COLORS.length]}
                 />
               ))}
             </Bar>
@@ -196,17 +228,17 @@ function ChartSection({ reportType, data }: ChartSectionProps) {
 
     const pieData =
       Object.keys(severityCount).length > 0
-        ? Object.entries(severityCount).map(([name, value]) => ({ name, value }))
+        ? Object.entries(severityCount).map(([key, value]) => ({ name: vi(key), _key: key, value }))
         : [
-            { name: 'CRITICAL', value: 2 },
-            { name: 'HIGH', value: 2 },
-            { name: 'MEDIUM', value: 1 },
-            { name: 'LOW', value: 1 },
+            { name: 'Nguy hiểm', _key: 'CRITICAL', value: 2 },
+            { name: 'Cần theo dõi', _key: 'HIGH', value: 2 },
+            { name: 'Cảnh báo nhẹ', _key: 'MEDIUM', value: 1 },
+            { name: 'Thấp', _key: 'LOW', value: 1 },
           ]
 
     const barData =
       Object.keys(alertTypeCount).length > 0
-        ? Object.entries(alertTypeCount).map(([name, value]) => ({ name, value }))
+        ? Object.entries(alertTypeCount).map(([key, value]) => ({ name: vi(key), value }))
         : [
             { name: 'Sâu bệnh', value: 3 },
             { name: 'Nắng nóng', value: 2 },
@@ -234,7 +266,7 @@ function ChartSection({ reportType, data }: ChartSectionProps) {
                 {pieData.map((entry) => (
                   <Cell
                     key={entry.name}
-                    fill={ALERT_SEVERITY_COLORS[entry.name] ?? '#90A4AE'}
+                    fill={ALERT_SEVERITY_COLORS[(entry as {name:string;_key?:string})._key ?? entry.name] ?? ALERT_SEVERITY_COLORS[entry.name] ?? '#90A4AE'}
                   />
                 ))}
               </Pie>
@@ -325,12 +357,12 @@ function ChartSection({ reportType, data }: ChartSectionProps) {
 
     const barData =
       Object.keys(roleCount).length > 0
-        ? Object.entries(roleCount).map(([name, value]) => ({ name, value }))
+        ? Object.entries(roleCount).map(([key, value]) => ({ name: vi(key), value }))
         : [
-            { name: 'MANAGER', value: 2 },
-            { name: 'TECHNICIAN', value: 3 },
-            { name: 'FIELD_WORKER', value: 2 },
-            { name: 'SUPER_ADMIN', value: 1 },
+            { name: 'Quản lý', value: 2 },
+            { name: 'Kỹ thuật viên', value: 3 },
+            { name: 'Cán bộ hiện trường', value: 2 },
+            { name: 'Quản trị viên', value: 1 },
           ]
 
     return (
@@ -383,10 +415,16 @@ export default function ReportDetailPage() {
     )
   }
 
+  const ENUM_COLS = new Set(['status', 'plotStatus', 'activityType', 'type', 'severity', 'alertType', 'role', 'roleCodes', 'roleCode'])
   const columns: Column<ReportDataRow>[] = (data?.columns ?? []).map((col) => ({
     key: col.key,
     header: col.label,
-    render: (row) => String(row[col.key] ?? '-'),
+    render: (row) => {
+      const raw = String(row[col.key] ?? '-')
+      if (raw === '-') return '-'
+      if (ENUM_COLS.has(col.key)) return vi(raw)
+      return raw
+    },
   }))
 
   return (
