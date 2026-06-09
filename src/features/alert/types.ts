@@ -50,10 +50,10 @@ export interface AlertDetail extends AlertSummary {
 }
 
 export interface AlertSeverityCount {
-  LOW: number
-  MEDIUM: number
-  HIGH: number
-  CRITICAL: number
+  low: number
+  medium: number
+  high: number
+  critical: number
   total: number
 }
 

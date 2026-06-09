@@ -255,10 +255,10 @@ export default function AlertPage() {
         {/* KPI 5 cards */}
         <div className="grid grid-cols-5 gap-4">
           {[
-            { label: 'Nguy hiểm', value: summary?.CRITICAL ?? 0, icon: 'crisis_alert', bg: 'bg-[#ffdad6]', color: 'text-[#ba1a1a]', pulse: (summary?.CRITICAL ?? 0) > 0 },
-            { label: 'Cần theo dõi', value: summary?.HIGH ?? 0, icon: 'visibility', bg: 'bg-[#ffdea9]/40', color: 'text-[#5f4200]', pulse: false },
-            { label: 'Cảnh báo nhẹ', value: summary?.MEDIUM ?? 0, icon: 'notifications', bg: 'bg-[#b3ebff]/40', color: 'text-[#00677d]', pulse: false },
-            { label: 'Thời tiết cực đoan', value: summary?.LOW ?? 0, icon: 'thunderstorm', bg: 'bg-[#e0e9f2]', color: 'text-[#404943]', pulse: false },
+            { label: 'Nguy hiểm', value: summary?.critical ?? 0, icon: 'crisis_alert', bg: 'bg-[#ffdad6]', color: 'text-[#ba1a1a]', pulse: (summary?.critical ?? 0) > 0 },
+            { label: 'Cần theo dõi', value: summary?.high ?? 0, icon: 'visibility', bg: 'bg-[#ffdea9]/40', color: 'text-[#5f4200]', pulse: false },
+            { label: 'Cảnh báo nhẹ', value: summary?.medium ?? 0, icon: 'notifications', bg: 'bg-[#b3ebff]/40', color: 'text-[#00677d]', pulse: false },
+            { label: 'Thời tiết cực đoan', value: summary?.low ?? 0, icon: 'thunderstorm', bg: 'bg-[#e0e9f2]', color: 'text-[#404943]', pulse: false },
             { label: 'Lỗi thiết bị', value: 0, icon: 'sensors_off', bg: 'bg-[#e0e9f2]', color: 'text-[#707973]', pulse: false },
           ].map(({ label, value, icon, bg, color, pulse }) => (
             <div key={label} className="bg-white rounded-xl border border-[#e0e9f2] p-4 shadow-sm">
