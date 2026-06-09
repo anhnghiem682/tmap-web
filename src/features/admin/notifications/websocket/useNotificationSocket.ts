@@ -8,7 +8,10 @@ import { Client } from '@stomp/stompjs';
 import { useAuthStore } from '../../../../shared/stores/authStore';
 import type { WsAlertMessage } from '../types';
 
-const WS_BASE_URL = (import.meta.env['VITE_WS_BASE_URL'] as string | undefined) ?? 'ws://localhost:8080/ws';
+// Relative /ws routed through nginx proxy — works in all environments without extra env var
+const _proto = window.location.protocol === 'https:' ? 'wss' : 'ws';
+const WS_BASE_URL = (import.meta.env['VITE_WS_BASE_URL'] as string | undefined)
+  ?? `${_proto}://${window.location.host}/ws`;
 
 interface UseNotificationSocketOptions {
   onMessage: (msg: WsAlertMessage) => void;
